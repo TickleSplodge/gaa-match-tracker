@@ -1,0 +1,193 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --card: 222 47% 8.5%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 222 47% 8.5%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 222 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 47% 14%;
+    --input: 222 47% 14%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    --font-heading: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-display: 'Outfit', sans-serif;
+    --font-mono: monospace;
+  }
+
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    --primary: 160 84% 42%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 160 84% 42%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 160 84% 42%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  
+  html, body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Force select-none on taps to prevent browser highlighting text on fast tapping */
+  .select-none-tapping {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Glassmorphism custom components */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Container Query for Simulated Viewports */
+.viewport-container {
+  container-type: inline-size;
+}
+
+@container (max-width: 639.9px) {
+  /* Hide desktop-only layouts and show mobile layouts */
+  .sm\:hidden {
+    display: flex !important;
+  }
+  div.sm\:hidden,
+  section.sm\:hidden {
+    display: flex !important;
+  }
+  span.sm\:hidden {
+    display: inline !important;
+  }
+  
+  .hidden.sm\:grid {
+    display: none !important;
+  }
+  .hidden.sm\:block {
+    display: none !important;
+  }
+  
+  /* Overrides for grid/flex layouts */
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  .sm\:flex-row {
+    flex-direction: column !important;
+  }
+  .sm\:items-center {
+    align-items: stretch !important;
+  }
+
+  /* Sticky actions panel overrides (force mobile fixed state) */
+  .sm\:static {
+    position: fixed !important;
+  }
+  .sm\:bottom-auto {
+    bottom: 56px !important;
+  }
+  .sm\:bg-transparent {
+    background-color: rgba(9, 15, 30, 0.95) !important;
+  }
+  .light .sm\:bg-transparent {
+    background-color: rgba(248, 250, 252, 0.95) !important;
+  }
+  .sm\:border-0 {
+    border-width: 1px 0 0 0 !important;
+  }
+  .sm\:backdrop-blur-none {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  .sm\:p-0 {
+    padding: 1rem !important;
+  }
+
+  /* Padding and spacing overrides */
+  .sm\:pb-0 {
+    padding-bottom: 11rem !important; /* Reverts to pb-44 */
+  }
+  .sm\:p-6 {
+    padding: 1rem !important; /* Reverts to p-4 */
+  }
+  
+  /* Font size overrides */
+  .sm\:text-5xl {
+    font-size: 2.25rem !important; /* Reverts to text-4xl */
+    line-height: 2.5rem !important;
+  }
+  .sm\:text-4xl {
+    font-size: 1.875rem !important; /* Reverts to text-3xl */
+    line-height: 2.25rem !important;
+  }
+  .sm\:text-2xl {
+    font-size: 1.25rem !important; /* Reverts to text-xl */
+  }
+}
+
